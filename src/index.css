@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Shrikhand&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-lavender: #EECFFE;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  
+  --font-display: 'Shrikhand', cursive;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Neon glow values */
+  --neon-glow: 0 0 7px #EECFFE, 0 0 10px #EECFFE, 0 0 21px #EECFFE, 0 0 42px #d9a0f7;
+  --neon-glow-soft: 0 0 5px rgba(238,207,254,0.4), 0 0 10px rgba(238,207,254,0.2);
+  --neon-text: 0 0 7px #EECFFE, 0 0 15px rgba(238,207,254,0.5);
+}
+
+/* ===== LIGHT MODE ===== */
+body.light-mode {
+  --bg-primary: var(--color-white);
+  --bg-secondary: var(--color-lavender);
+  --text-primary: var(--color-black);
+  --text-secondary: var(--color-black);
+  --accent-color: var(--color-lavender);
+  --card-bg: var(--color-white);
+  --border-color: var(--color-lavender);
+}
+
+/* ===== DARK MODE ===== */
+body.dark-mode {
+  --bg-primary: var(--color-black);
+  --bg-secondary: var(--color-black);
+  --text-primary: var(--color-lavender);
+  --text-secondary: var(--color-lavender);
+  --accent-color: var(--color-lavender);
+  --card-bg: var(--color-black);
+  --border-color: var(--color-lavender);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ===== HENNA ART BACKGROUND ===== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23C0C0C0' stroke-width='1.5'%3E%3C!-- Central Mandala --%3E%3Ccircle cx='300' cy='300' r='40'/%3E%3Ccircle cx='300' cy='300' r='60'/%3E%3Ccircle cx='300' cy='300' r='85'/%3E%3Ccircle cx='300' cy='300' r='115'/%3E%3Ccircle cx='300' cy='300' r='150'/%3E%3Ccircle cx='300' cy='300' r='190'/%3E%3Ccircle cx='300' cy='300' r='235'/%3E%3Ccircle cx='300' cy='300' r='280'/%3E%3C!-- Petal shapes around center --%3E%3Cpath d='M300 260 Q320 240 300 215 Q280 240 300 260Z'/%3E%3Cpath d='M300 340 Q320 360 300 385 Q280 360 300 340Z'/%3E%3Cpath d='M260 300 Q240 280 215 300 Q240 320 260 300Z'/%3E%3Cpath d='M340 300 Q360 280 385 300 Q360 320 340 300Z'/%3E%3Cpath d='M268 268 Q248 248 228 228 Q248 248 268 268Z'/%3E%3C!-- Paisley top-left --%3E%3Cpath d='M100 100 C80 60 30 60 30 100 C30 140 80 160 100 100Z'/%3E%3Cpath d='M70 85 C65 75 50 75 50 85 C50 95 65 100 70 85Z'/%3E%3C!-- Paisley bottom-right --%3E%3Cpath d='M500 500 C520 460 570 460 570 500 C570 540 520 560 500 500Z'/%3E%3Cpath d='M530 485 C535 475 550 475 550 485 C550 495 535 500 530 485Z'/%3E%3C!-- Vine top --%3E%3Cpath d='M150 50 C170 30 200 40 210 60 C220 80 200 100 180 90 C160 80 170 60 190 65'/%3E%3C!-- Vine bottom --%3E%3Cpath d='M400 550 C420 530 450 540 460 560 C470 580 450 600 430 590 C410 580 420 560 440 565'/%3E%3C!-- Leaf motifs --%3E%3Cpath d='M50 300 Q70 280 90 300 Q70 320 50 300Z'/%3E%3Cpath d='M510 300 Q530 280 550 300 Q530 320 510 300Z'/%3E%3Cpath d='M300 50 Q320 30 340 50 Q320 70 300 50Z'/%3E%3Cpath d='M300 550 Q320 530 340 550 Q320 570 300 550Z'/%3E%3C!-- Dot patterns around mandala --%3E%3Ccircle cx='300' cy='180' r='3'/%3E%3Ccircle cx='300' cy='420' r='3'/%3E%3Ccircle cx='180' cy='300' r='3'/%3E%3Ccircle cx='420' cy='300' r='3'/%3E%3Ccircle cx='215' cy='215' r='3'/%3E%3Ccircle cx='385' cy='215' r='3'/%3E%3Ccircle cx='215' cy='385' r='3'/%3E%3Ccircle cx='385' cy='385' r='3'/%3E%3Ccircle cx='250' cy='190' r='2'/%3E%3Ccircle cx='350' cy='190' r='2'/%3E%3Ccircle cx='250' cy='410' r='2'/%3E%3Ccircle cx='350' cy='410' r='2'/%3E%3Ccircle cx='190' cy='250' r='2'/%3E%3Ccircle cx='410' cy='250' r='2'/%3E%3Ccircle cx='190' cy='350' r='2'/%3E%3Ccircle cx='410' cy='350' r='2'/%3E%3C!-- Corner flowers --%3E%3Ccircle cx='50' cy='550' r='15'/%3E%3Ccircle cx='50' cy='550' r='8'/%3E%3Cpath d='M50 535 Q60 525 65 535 Q60 545 50 535Z'/%3E%3Cpath d='M35 550 Q25 540 35 535 Q45 540 35 550Z'/%3E%3Ccircle cx='550' cy='50' r='15'/%3E%3Ccircle cx='550' cy='50' r='8'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 450px 450px;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+h4, h5, h6 {
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-smooth);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  font-family: var(--font-body);
+  transition: var(--transition-smooth);
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+/* ===== UTILITY CLASSES ===== */
+.glass {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== NEON BUTTONS ===== */
+.neon-btn {
+  background: transparent;
+  color: var(--accent-color);
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  border: 1px solid var(--accent-color);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  transition: var(--transition-smooth);
+}
+
+.neon-btn:hover {
+  box-shadow: var(--neon-glow-soft);
+  background: var(--accent-color);
+  color: var(--bg-primary);
+}
+
+.neon-btn-filled {
+  background: var(--accent-color);
+  color: var(--bg-primary);
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+.neon-btn-filled:hover {
+  box-shadow: var(--neon-glow-soft);
+}
+
+/* ===== NEON TEXT ===== */
+.neon-text {
+  text-shadow: var(--neon-text);
+}
+
+body.light-mode .neon-text {
+  text-shadow: none;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 3px;
+}
+
+/* ===== MAIN APP ===== */
+.app-container {
+  position: relative;
+  z-index: 1;
+}
